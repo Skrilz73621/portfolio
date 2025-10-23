@@ -1,0 +1,38 @@
+/* Стили для контейнера */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 9rem; /* ← ДОБАВЬ - отступ от header */
+  padding-bottom: 8rem; /* ← ДОБАВЬ - отступ снизу, чтобы последняя карточка была видна */
+}
+
+.section {
+  position: relative;
+  opacity: 0; 
+  transform: translateX(0); 
+  transition: opacity ease, transform ease;
+  z-index: 1;
+  width: 90%;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.section .pet, .section .example, .section .navbar {
+  transition: transform ease, opacity ease;
+  width: 100%;
+}
+
+.section:hover .pet, .section:hover .example, .section:hover .navbar {
+  transform: scale(1.05);
+  opacity: 0.1;
+}
